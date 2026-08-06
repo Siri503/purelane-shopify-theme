@@ -1,0 +1,41 @@
+<section id="{{ section.id }}" class="pl-ingredients-section">
+  <div class="wrap">
+    <div class="pl-panel-head">
+      <h2>{{ section.settings.title }}</h2>
+      <p class="lede">{{ section.settings.subtitle }}</p>
+    </div>
+
+    <div class="pl-ingredients-grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'ingredient' %}
+          <div class="pl-ingredient glass">
+            {% if block.settings.icon != blank %}
+              <img src="{{ block.settings.icon | img_url: '200x' }}" alt="{{ block.settings.title }}" class="pl-ingredient-icon" />
+            {% endif %}
+            <h4>{{ block.settings.title }}</h4>
+            <p>{{ block.settings.text }}</p>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  {% schema %}
+  {
+    "name": "Homepage — Ingredients",
+    "settings": [
+      {"type":"text","id":"title","label":"Section title","default":"Sourced from nature"},
+      {"type":"textarea","id":"subtitle","label":"Subtitle","default":"Plant-derived cleansers that lift grease without harsh chemistry."}
+    ],
+    "blocks": [
+      {"type":"ingredient","name":"Ingredient","settings":[
+        {"type":"image_picker","id":"icon","label":"Icon"},
+        {"type":"text","id":"title","label":"Name","default":"Coconut"},
+        {"type":"textarea","id":"text","label":"Description","default":"Plant-derived cleansers that lift grease"}
+      ]}
+    ],
+    "max_blocks": 8,
+    "presets": [{"name":"Ingredients — Purelane","category":"Homepage"}]
+  }
+  {% endschema %}
+</section>

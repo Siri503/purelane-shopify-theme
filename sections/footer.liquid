@@ -1,0 +1,151 @@
+<section id="{{ section.id }}" class="pl-footer-section pl-section">
+  <div class="pl-wrap">
+    <div class="pl-footer-grid">
+      <div class="pl-footer-brand">
+        <h2>{{ section.settings.brand_title }}</h2>
+        <p>{{ section.settings.brand_text }}</p>
+        {% if section.settings.signup_label != blank and section.settings.signup_link != blank %}
+          <a class="pl-button pl-button--ghost" href="{{ section.settings.signup_link }}">{{ section.settings.signup_label }}</a>
+        {% endif %}
+      </div>
+
+      {% for block in section.blocks %}
+        {% if block.type == 'footer_column' %}
+          <div class="pl-footer-column">
+            <h4>{{ block.settings.column_title }}</h4>
+            {% for i in (1..5) %}
+              {% assign text_key = 'link_' | append: i | append: '_text' %}
+              {% assign url_key = 'link_' | append: i | append: '_url' %}
+              {% assign text = block.settings[text_key] %}
+              {% assign url = block.settings[url_key] %}
+              {% if text != blank %}
+                <a href="{{ url | default: '#' }}">{{ text }}</a>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="pl-footer-bottom">
+      {{ section.settings.copyright_text }}
+    </div>
+  </div>
+
+  {% schema %}
+  {
+    "name": "Footer — Purelane",
+    "settings": [
+      {
+        "type": "text",
+        "id": "brand_title",
+        "label": "Brand title",
+        "default": "Purelane"
+      },
+      {
+        "type": "textarea",
+        "id": "brand_text",
+        "label": "Brand description",
+        "default": "Plant-based homecare for kitchen, laundry, bathroom and hands. Free shipping across India."
+      },
+      {
+        "type": "text",
+        "id": "signup_label",
+        "label": "Button label",
+        "default": "Join newsletter"
+      },
+      {
+        "type": "url",
+        "id": "signup_link",
+        "label": "Button link",
+        "default": "/"
+      },
+      {
+        "type": "text",
+        "id": "copyright_text",
+        "label": "Copyright text",
+        "default": "© 2026 Purelane. All rights reserved."
+      }
+    ],
+    "blocks": [
+      {
+        "type": "footer_column",
+        "name": "Footer column",
+        "settings": [
+          {
+            "type": "text",
+            "id": "column_title",
+            "label": "Column title",
+            "default": "Explore"
+          },
+          {
+            "type": "text",
+            "id": "link_1_text",
+            "label": "Link 1 text",
+            "default": "Shop"
+          },
+          {
+            "type": "url",
+            "id": "link_1_url",
+            "label": "Link 1 URL",
+            "default": "/"
+          },
+          {
+            "type": "text",
+            "id": "link_2_text",
+            "label": "Link 2 text",
+            "default": "Bundles"
+          },
+          {
+            "type": "url",
+            "id": "link_2_url",
+            "label": "Link 2 URL",
+            "default": "/"
+          },
+          {
+            "type": "text",
+            "id": "link_3_text",
+            "label": "Link 3 text",
+            "default": "Ingredients"
+          },
+          {
+            "type": "url",
+            "id": "link_3_url",
+            "label": "Link 3 URL",
+            "default": "/"
+          },
+          {
+            "type": "text",
+            "id": "link_4_text",
+            "label": "Link 4 text",
+            "default": "Reviews"
+          },
+          {
+            "type": "url",
+            "id": "link_4_url",
+            "label": "Link 4 URL",
+            "default": "/"
+          },
+          {
+            "type": "text",
+            "id": "link_5_text",
+            "label": "Link 5 text"
+          },
+          {
+            "type": "url",
+            "id": "link_5_url",
+            "label": "Link 5 URL"
+          }
+        ]
+      }
+    ],
+    "max_blocks": 4,
+    "presets": [
+      {
+        "name": "Footer — Purelane",
+        "category": "Footer"
+      }
+    ]
+  }
+  {% endschema %}
+</section>

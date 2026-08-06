@@ -1,0 +1,37 @@
+<section id="{{ section.id }}" class="pl-pillars-section">
+  <div class="wrap">
+    <div class="pl-pillars-grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'pillar' %}
+          <article class="glass pillar">
+            {% if block.settings.icon != blank %}
+              <div class="pi"><img src="{{ block.settings.icon | img_url: '80x' }}" alt=""/></div>
+            {% endif %}
+            <h3 class="d3">{{ block.settings.title }}</h3>
+            <p class="body-s">{{ block.settings.text }}</p>
+            {% if block.settings.cta_label != blank %}
+              <a class="btn btn-ghost btn-sm" href="{{ block.settings.cta_link }}">{{ block.settings.cta_label }}</a>
+            {% endif %}
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  {% schema %}
+  {
+    "name": "Homepage — Pillars",
+    "blocks": [
+      {"type":"pillar","name":"Pillar","settings":[
+        {"type":"image_picker","id":"icon","label":"Icon"},
+        {"type":"text","id":"title","label":"Title","default":"Less scrubbing"},
+        {"type":"textarea","id":"text","label":"Text","default":"A foaming formulation that clings to grease."},
+        {"type":"text","id":"cta_label","label":"CTA label (optional)"},
+        {"type":"url","id":"cta_link","label":"CTA link (optional)"}
+      ]}
+    ],
+    "max_blocks": 6,
+    "presets": [{"name":"Pillars — Purelane","category":"Homepage"}]
+  }
+  {% endschema %}
+</section>
